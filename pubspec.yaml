@@ -19,7 +19,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.1+18
 
 environment:
-  sdk: '>=3.3.3 <4.0.0'
+  sdk: '>=3.10.0 <4.0.0'
+  flutter: '>=3.38.0'
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -56,7 +57,7 @@ dependencies:
   esc_pos_utils: #^1.1.0
     git:
       url: https://github.com/ES-fooshen/esc_pos_utils.git
-      ref: master
+      ref: 2a74279e2df27f37c76c0cc316b8b163a947855d
   simple_barcode_scanner: ^0.1.1
   usb_esc_printer_windows: ^0.0.3
   print_bluetooth_thermal: ^1.1.1
@@ -74,6 +75,7 @@ dependencies:
   appflowy_editor: ^6.2.0
   universal_html: ^2.2.4
   flutter_secure_storage: ^9.2.2
+  crypto: ^3.0.5
   intl: ^0.19.0
 
 dependency_overrides:

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:due_kasir/utils/secure_storage_helper.dart';
+import 'package:due_kasir/widget/admin_pin_dialog.dart';
 
 class ReportDeleteDialog extends StatefulWidget {
   final int id;
@@ -31,8 +32,14 @@ class _ReportDeleteDialogState extends State<ReportDeleteDialog> {
           ShadButton(
               onPressed: () async {
                 if (reportFormKey.currentState!.validate()) {
-                  final correctPassword = await SecureStorageHelper.getAdminPassword();
-                  if (_password.text == correctPassword) {
+                  final hasPin =
+                      await SecureStorageHelper.hasAdminPassword();
+                  final granted = hasPin
+                      ? await SecureStorageHelper.verifyAdminPassword(
+                          _password.text)
+                      : (context.mounted &&
+                          await showAdminPinDialog(context));
+                  if (granted) {
                     await Database().removePenjualan(widget.id);
                     await reportController.report.refresh();
                     await reportController.reportToday.refresh();

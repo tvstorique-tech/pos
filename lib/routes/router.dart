@@ -22,7 +22,6 @@ import 'package:due_kasir/pages/selling.dart';
 import 'package:due_kasir/pages/selling/print_setting.dart';
 import 'package:due_kasir/pages/store.dart';
 import 'package:due_kasir/pages/sync.dart';
-import 'package:due_kasir/pages/testing.dart';
 import 'package:due_kasir/pages/audit_logs.dart';
 import 'package:due_kasir/pages/users.dart';
 import 'package:due_kasir/pages/users/user_form.dart';
@@ -305,15 +304,6 @@ class RequestFormRoute extends GoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const RequestForm();
-}
-
-@TypedGoRoute<TestingRoute>(path: '/testing')
-class TestingRoute extends GoRouteData {
-  const TestingRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const TestingPage();
 }
 
 @TypedGoRoute<DatabaseHealthRoute>(path: '/database-health')

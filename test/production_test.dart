@@ -15,23 +15,23 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 class MockPathProviderPlatform extends PathProviderPlatform
     with MockPlatformInterfaceMixin {
   @override
-  Future<String?> getApplicationDocumentsPath() async => 'C:/project/duekasir/.dart_tool/test_db/docs';
+  Future<String?> getApplicationDocumentsPath() async => '${Directory.systemTemp.path}/duekasir_test/docs';
   @override
-  Future<String?> getDownloadsPath() async => 'C:/project/duekasir/.dart_tool/test_db/downloads';
+  Future<String?> getDownloadsPath() async => '${Directory.systemTemp.path}/duekasir_test/downloads';
   @override
-  Future<String?> getTemporaryPath() async => 'C:/project/duekasir/.dart_tool/test_db/temp';
+  Future<String?> getTemporaryPath() async => '${Directory.systemTemp.path}/duekasir_test/temp';
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const String docsPath = 'C:/project/duekasir/.dart_tool/test_db/docs';
-  const String downloadsPath = 'C:/project/duekasir/.dart_tool/test_db/downloads';
-  const String tempPath = 'C:/project/duekasir/.dart_tool/test_db/temp';
+  final String docsPath = '${Directory.systemTemp.path}/duekasir_test/docs';
+  final String downloadsPath = '${Directory.systemTemp.path}/duekasir_test/downloads';
+  final String tempPath = '${Directory.systemTemp.path}/duekasir_test/temp';
 
   setUpAll(() async {
     // Clean directory
-    final dir = Directory('C:/project/duekasir/.dart_tool/test_db');
+    final dir = Directory('${Directory.systemTemp.path}/duekasir_test');
     if (await dir.exists()) {
       await dir.delete(recursive: true);
     }
@@ -57,7 +57,7 @@ void main() {
       phone: '0000000000',
       footer: 'Thank you for shopping!',
       paperSize: '58 mm',
-      backupFolderPath: 'C:/project/duekasir/.dart_tool/test_db/backups',
+      backupFolderPath: '${Directory.systemTemp.path}/duekasir_test/backups',
     );
     await isar.writeTxn(() => isar.storeModels.put(store));
 

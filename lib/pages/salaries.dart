@@ -9,13 +9,13 @@ import 'package:due_kasir/service/database.dart';
 import 'package:due_kasir/utils/constant.dart';
 import 'package:due_kasir/utils/extension.dart';
 import 'package:due_kasir/widget/pdf_generator.dart';
-import 'package:email_otp/email_otp.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 import 'package:due_kasir/utils/secure_storage_helper.dart';
+import 'package:due_kasir/widget/admin_pin_dialog.dart';
 
 class Salaries extends StatefulWidget {
   const Salaries({super.key});
@@ -31,7 +31,6 @@ class _SalariesState extends State<Salaries> {
 
   @override
   Widget build(BuildContext context) {
-    const user = null;
     final store = storeController.store.watch(context);
     final salaries = salaryController.salaries.watch(context);
     return Scaffold(
@@ -101,58 +100,24 @@ class _SalariesState extends State<Salaries> {
                   footer: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      ShadButton.outline(
-                        child: const Text('Send Request Access'),
-                        onPressed: () async {
-                          EmailOTP.config(
-                              appEmail: "fiazhari@gmail.com",
-                              appName: "Email OTP",
-                              otpLength: 6,
-                              otpType: OTPType.numeric);
-                          if (await EmailOTP.sendOTP(
-                                email: user?.email ?? 'fiazhari@gmail.com',
-                              ) ==
-                              true) {
-                            if (context.mounted) {
-                              ShadToaster.of(context).show(
-                                const ShadToast(
-                                  backgroundColor: Colors.green,
-                                  description: Text('OTP has been sent'),
-                                ),
-                              );
-                            }
-                          } else {
-                            if (context.mounted) {
-                              ShadToaster.of(context).show(
-                                const ShadToast(
-                                  backgroundColor: Colors.red,
-                                  description: Text('Oops, OTP send failed'),
-                                ),
-                              );
-                            }
-                          }
-                        },
-                      ),
                       ShadButton(
                         child: const Text('Access'),
                         onPressed: () async {
-                          final correctPassword = await SecureStorageHelper.getAdminPassword();
-                          if (forSalariesmKey.currentState!.value['password'] ==
-                              correctPassword) {
+                          final entered =
+                              forSalariesmKey.currentState!.value['password']
+                                  as String?;
+                          final hasPin =
+                              await SecureStorageHelper.hasAdminPassword();
+                          final granted = hasPin
+                              ? await SecureStorageHelper.verifyAdminPassword(
+                                  entered ?? '')
+                              : (context.mounted &&
+                                  await showAdminPinDialog(context,
+                                      title: 'Salaries'));
+                          if (granted && mounted) {
                             setState(() {
-                              password = forSalariesmKey
-                                  .currentState!.value['password'];
+                              password = entered ?? 'owner';
                             });
-                          } else {
-                            if (EmailOTP.verifyOTP(
-                                    otp: forSalariesmKey
-                                        .currentState!.value['password']) ==
-                                true) {
-                              setState(() {
-                                password = forSalariesmKey
-                                    .currentState!.value['password'];
-                              });
-                            }
                           }
                         },
                       ),

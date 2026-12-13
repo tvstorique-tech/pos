@@ -15,7 +15,7 @@
 
 ## 📖 Overview
 
-**Wajahat POS** is a free, open-source Point of Sale (POS) and store management application built with **Flutter & Isar NoSQL Database**. Designed with an **offline-first** architecture, it guarantees reliable operations even without an internet connection, while seamlessly synchronizing data to the cloud whenever online. Perfect for retail shops, supermarkets, small businesses, and warungs.
+**Wajahat POS** is a free, open-source Point of Sale (POS) and store management application built with **Flutter & Isar NoSQL Database**. Designed with an **offline-first** architecture, it guarantees reliable operations even without an internet connection, with cloud synchronization planned (not yet enabled — see Data & Cloud Sync below). Perfect for retail shops, supermarkets, small businesses, and warungs.
 
 ---
 
@@ -58,9 +58,9 @@
 - [x] Track active rentals, return dates, and overdue items.
 
 ### 👷 Employee, Shift & Salary Management
-- [x] Multi-user role management and permission settings.
+- [ ] Multi-user role management and permission settings *(planned — not yet implemented)*.
 - [x] Employee attendance & shift presence log.
-- [x] PIN-protected salary management module *(default PIN: `111111`)*.
+- [x] PIN-protected salary management module *(owner sets the PIN on first use; there is no default PIN)*.
 
 ### 💸 Operational Expense Tracking
 - [x] Record daily store operating expenses (utilities, overhead, maintenance).
@@ -77,7 +77,7 @@
 ### 🔄 Data & Cloud Sync
 - [x] Offline-first architecture powered by Isar NoSQL engine.
 - [x] Local database backup and restoration.
-- [x] Automatic background synchronization to Supabase Cloud Database.
+- [ ] Automatic background synchronization to Supabase Cloud Database *(planned — sync is not yet enabled; the app currently runs fully offline/local)*.
 
 ### 📱 Platform Support
 | Platform | Status |
@@ -94,7 +94,7 @@
 
 | Category | Technology / Package | Purpose |
 | :--- | :--- | :--- |
-| **Language & Framework** | Dart `>=3.3.3`, Flutter `>=3.3.3` | Multi-platform application framework |
+| **Language & Framework** | Dart `>=3.10.0`, Flutter `>=3.38.0` | Multi-platform application framework |
 | **Local Database** | [Isar](https://isar.dev) | High-performance offline-first NoSQL engine |
 | **Cloud & Sync** | [Supabase](https://supabase.com) | Cloud database synchronization & authentication |
 | **State Management** | [Signals](https://pub.dev/packages/signals) | Fine-grained reactive state management |
@@ -110,8 +110,8 @@
 ## 🚀 Installation & Setup
 
 ### Prerequisites
-* Flutter SDK `>=3.3.3` (Stable Channel)
-* Dart SDK `>=3.3.3 <4.0.0`
+* Flutter SDK `>=3.38.0` (Stable Channel)
+* Dart SDK `>=3.10.0 <4.0.0`
 * **Windows Native Desktop Build Requirements**:
   * Visual Studio with **Desktop development with C++** workload (MSVC v143 build tools & Windows SDK).
   * [Inno Setup 6](https://jrsoftware.org/isdl.php) (for compiling installer setup `.exe`).
@@ -120,7 +120,7 @@
 
 1. **Clone the repository:**
 ```bash
-git clone https://github.com/wajahat2005/pos.git
+git clone https://github.com/tvstorique-tech/pos.git
 cd pos
 ```
 
@@ -134,10 +134,11 @@ flutter pub get
 dart run build_runner build --delete-conflicting-outputs
 ```
 
-4. **Run in development mode (Windows), passing your Supabase credentials:**
+4. **Run in development mode (Windows):**
 ```bash
-flutter run -d windows --dart-define=url="YOUR_SUPABASE_URL" --dart-define=anonKey="YOUR_SUPABASE_ANON_KEY"
+flutter run -d windows
 ```
+(Supabase cloud sync is not yet enabled, so no credentials are needed to run.)
 
 5. **Build Windows Release Executable & Installer:**
 ```cmd
@@ -149,4 +150,4 @@ build_installer.bat
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details. Original project by Wajahat (wajahat2005); this fork is maintained by tvstorique-tech.

@@ -8,7 +8,7 @@
 PRODUCT_NAME = Due Kasir
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.devindo.dueKasir
+PRODUCT_BUNDLE_IDENTIFIER = com.tvstorique.shoppos
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2024 com.devindo. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2024 Wajahat POS contributors. All rights reserved.

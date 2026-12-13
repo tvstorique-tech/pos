@@ -27,7 +27,6 @@ List<RouteBase> get $appRoutes => [
       $salariesRoute,
       $duePaymentRoute,
       $requestRoute,
-      $testingRoute,
       $databaseHealthRoute,
       $pendingReceiptsRoute,
       $printedBillsRoute,
@@ -655,28 +654,6 @@ extension $RequestFormRouteExtension on RequestFormRoute {
 
   String get location => GoRouteData.$location(
         '/request/form',
-      );
-
-  void go(BuildContext context) => context.go(location);
-
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  void replace(BuildContext context) => context.replace(location);
-}
-
-RouteBase get $testingRoute => GoRouteData.$route(
-      path: '/testing',
-      factory: $TestingRouteExtension._fromState,
-    );
-
-extension $TestingRouteExtension on TestingRoute {
-  static TestingRoute _fromState(GoRouterState state) => const TestingRoute();
-
-  String get location => GoRouteData.$location(
-        '/testing',
       );
 
   void go(BuildContext context) => context.go(location);

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:due_kasir/utils/secure_storage_helper.dart';
+import 'package:due_kasir/widget/admin_pin_dialog.dart';
 
 class ReportSyncDialog extends StatefulWidget {
   final int id;
@@ -33,8 +34,14 @@ class _ReportSyncDialogState extends State<ReportSyncDialog> {
           ShadButton(
               onPressed: () async {
                 if (reportFormKey.currentState!.validate()) {
-                  final correctPassword = await SecureStorageHelper.getAdminPassword();
-                  if (_password.text == correctPassword) {
+                  final hasPin =
+                      await SecureStorageHelper.hasAdminPassword();
+                  final granted = hasPin
+                      ? await SecureStorageHelper.verifyAdminPassword(
+                          _password.text)
+                      : (context.mounted &&
+                          await showAdminPinDialog(context));
+                  if (granted) {
                     await Database().addPenjualan(widget.detail);
                     await reportController.report.refresh();
                     await reportController.reportToday.refresh();
